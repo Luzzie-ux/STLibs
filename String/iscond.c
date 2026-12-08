@@ -1,0 +1,70 @@
+#include "libstr.h"
+
+static inline bool is_space(int c) {
+	return c == 32 || (c >= '\a' && c <= '\r');
+}
+static inline bool is_digit(int c) {
+	return c >= '0' && c <= '9';
+}
+static inline bool is_lower(int c) {
+	return c >= 'a' && c <= 'z';
+}
+static inline bool is_upper(int c) {
+	return c >= 'A' && c <= 'Z';
+}
+static inline bool is_alpha(int c) {
+	return (is_upper(c) || is_lower(c));
+}
+
+bool empty(const string* self) {
+	return (
+		!self ||
+		!data(self) ||
+		!length(self) ||
+		!memcmp(data(self), "", 1)
+	);
+}
+
+bool all (const string* self, bool(*pred)(int c)) {
+	if (empty(self) || !pred)
+		return false;
+	size_t size = length(self);
+	for (size_t i = 0; i < size; i++) {
+		char *p = at(self, i);
+		if (!(unsigned char)pred(*p))
+			return false;
+	}
+	return true;
+}
+
+bool any(const string *self, bool (*pred)(int c)) {
+	if (empty(self) || !pred)
+		return false;
+	size_t size = length(self);
+	for (size_t i = 0; i < size; i++) {
+		char *p = at(self, i);
+		if ((unsigned char)pred(*p))
+			return true;
+	}
+	return false;
+}
+
+bool space(const string* self) {
+	return all(self, is_space);
+}
+
+bool digit(const string* self) {
+	return all(self, is_digit);
+}
+
+bool lower(const string* self) {
+	return all(self, is_lower);
+}
+
+bool upper(const string* self) {
+	return all(self, is_upper);
+}
+
+bool alpha(const string* self) {
+	return all(self, is_alpha);
+}
