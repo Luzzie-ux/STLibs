@@ -1,4 +1,4 @@
-#include "libstr.h"
+#include "incs/libstr.h"
 
 static inline bool is_space(int c) {
 	return c == 32 || (c >= '\a' && c <= '\r');

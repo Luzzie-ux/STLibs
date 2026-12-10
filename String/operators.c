@@ -1,4 +1,4 @@
-#include "libstr.h"
+#include "incs/libstr.h"
 
 bool eq(const string* self, const string *other) {
 	if (empty(self) || empty(other))

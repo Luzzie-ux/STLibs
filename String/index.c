@@ -1,4 +1,4 @@
-#include "libstr.h"
+#include "incs/libstr.h"
 
 char* at(const string* self, ptrdiff_t I) {
 	if (empty(self))
@@ -8,62 +8,42 @@ char* at(const string* self, ptrdiff_t I) {
 	return (char*)&data(self)[index];
 }
 
-char* front(const string* self) {
+char front(const string* self) {
 	if (empty(self))
 		return NULL;
-	return (char*)&data(self)[0];
+	return data(self)[0];
 }
 
-char* back(const string* self) {
+char back(const string* self) {
 	if (empty(self))
 		return NULL;
-	return (char*)&data(self)[length(self)-1];
+	return data(self)[length(self)-1];
 }
 
-char* access(const string* self, size_t I) {
-	if (empty(self))
-		return NULL;
-	return (char*)&data(self)[I];
+static inline bool cmp(const char* s1, const string* s2) {
+	return *s1 == front(s2) && memcmp(s1, data(s2), length(s2)) == 0;
 }
 
-typedef struct buffer {
-	const char* data;
-	size_t size;
-} buffer;
-
-static inline buffer tobuf(const string* src) {
-	return (buffer){
-		.data = data(src),
-		.size = length(src)
-	};
-}
-
-static inline bool bufcmp(const char *s, buffer *b) {
-	return *s == b->data[0] && memcmp(s, b->data, b->size) == 0;
-}
-
-char* find(const string* self, const string *other) {
+ptrdiff_t find(const string* self, const string *other) {
 	if (empty(self) || empty(other) || gt(other, self))
 		return NULL;
-	buffer hay = tobuf(self);
-	buffer needle = tobuf(other);
 
-	for (size_t i = 0; i <= hay.size - needle.size; i++) {
-		if (bufcmp(&hay.data[i], &needle))
-			return (char*)&hay.data[i];
+	for (size_t i = 0; i <= length(self) - length(other); i++) {
+		if (cmp(at(self, i), other))
+			return (i);
+		if (i == 0)
+			break ;
 	}
 	return NULL;
 }
 
-char *rfind(const string* self, const string *other) {
+ptrdiff_t rfind(const string* self, const string *other) {
 	if (empty(self) || empty(other) || gt(other, self))
 		return NULL;
-	buffer hay = tobuf(self);
-	buffer needle = tobuf(other);
 
-	for(size_t i = hay.size - needle.size; i > 0; i--) {
-		if (bufcmp(&hay.data[i], &needle))
-			return (char*)&hay.data[i];
+	for (size_t i = length(self) - length(other); i > 0; i--) {
+		if (cmp(at(self, i), other))
+			return (i);
 		if (i == 0)
 			break ;
 	}
