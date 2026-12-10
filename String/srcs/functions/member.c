@@ -1,5 +1,9 @@
 #include "../../incs/string.h"
 
+bool empty(const string* self) {
+	return ( !null(self) || memcmp(" ", self->data, self->size) == 0 );
+}
+
 static inline bool is_space(int c) {
 	return c == 32 || (c >= '\a' && c <= '\r');
 }
@@ -17,7 +21,7 @@ static inline bool is_alpha(int c) {
 }
 
 bool all (const string* self, bool(*pred)(int c)) {
-	if (empty(self) || !pred)
+	if (null(self) || !pred)
 		return false;
 	size_t size = self->size;
 	for (size_t i = 0; i < size; i++) {
@@ -29,7 +33,7 @@ bool all (const string* self, bool(*pred)(int c)) {
 }
 
 bool any(const string *self, bool (*pred)(int c)) {
-	if (empty(self) || !pred)
+	if (null(self) || !pred)
 		return false;
 	size_t size = self->size;
 	for (size_t i = 0; i < size; i++) {
@@ -62,7 +66,7 @@ bool alpha(const string* self) {
 
 
 char* c_str(const string* self) {
-	if (empty(self))
+	if (null(self))
 		return NULL;
 	size_t len = self->size;
 	char* str = calloc(len + 1, sizeof(char));

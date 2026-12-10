@@ -28,6 +28,7 @@ size_t length(const string* self);
 const char* data(const string* self);
 
 // Is functions:
+bool empty(const string* self);
 bool space(const string* self);
 bool alpha(const string* self);
 bool digit(const string* self);
@@ -35,7 +36,7 @@ bool upper(const string* self);
 bool lower(const string* self);
 
 // Logical Operators:
-bool empty(const string* self);
+bool null(const string* self);
 bool both(const string* self, const string *other);
 bool either(const string* self, const string *other);
 

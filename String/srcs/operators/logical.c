@@ -1,18 +1,13 @@
 #include "../../incs/string.h"
 
-bool empty(const string* self) {
-	return (
-		!self ||
-		!self->data ||
-		self->size ||
-		memcmp(self->data, "", 1) != 0
-	);
+bool null(const string* self) {
+	return (!self || !self->data || self->size);
 }
 
 bool both(const string* self, const string *other) {
-	return empty(self) && empty(other);
+	return null(self) && null(other);
 }
 
 bool either(const string* self, const string *other) {
-	return empty(self) || empty(other);
+	return null(self) || null(other);
 }

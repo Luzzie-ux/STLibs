@@ -6,7 +6,7 @@ string		string_deft(void) {
 }
 // String default Construction
 string		string_ctor(const char *s) {
-	const char *data = (!s) ? "" : s;
+	const char *data = (!s || s[0] == '\0') ? " " : s;
 	string str;
 	str.size = strlen(data);
 	str.data = calloc(str.size, sizeof(char));
@@ -19,7 +19,7 @@ string		string_ctor(const char *s) {
 }
 // String default Assignment
 string*		string_copy(string *dst, const string *src) {
-	if (empty(src) || dst == src)
+	if (null(src) || dst == src)
 		return dst;
 	dst->data = calloc(src->size, sizeof(char));
 	if (!dst->data)
@@ -29,7 +29,7 @@ string*		string_copy(string *dst, const string *src) {
 }
 // String default Destruction
 void		string_dtor(string *self) {
-	if (empty(self))
+	if (null(self))
 		return ;
 	free(self->data);
 	self->data = NULL;
