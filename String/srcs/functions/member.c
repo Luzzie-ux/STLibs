@@ -1,4 +1,4 @@
-#include "incs/libstr.h"
+#include "../../incs/string.h"
 
 static inline bool is_space(int c) {
 	return c == 32 || (c >= '\a' && c <= '\r');
@@ -16,19 +16,10 @@ static inline bool is_alpha(int c) {
 	return (is_upper(c) || is_lower(c));
 }
 
-bool empty(const string* self) {
-	return (
-		!self ||
-		!data(self) ||
-		!length(self) ||
-		!memcmp(data(self), "", 1)
-	);
-}
-
 bool all (const string* self, bool(*pred)(int c)) {
 	if (empty(self) || !pred)
 		return false;
-	size_t size = length(self);
+	size_t size = self->size;
 	for (size_t i = 0; i < size; i++) {
 		char *p = at(self, i);
 		if (!(unsigned char)pred(*p))
@@ -40,7 +31,7 @@ bool all (const string* self, bool(*pred)(int c)) {
 bool any(const string *self, bool (*pred)(int c)) {
 	if (empty(self) || !pred)
 		return false;
-	size_t size = length(self);
+	size_t size = self->size;
 	for (size_t i = 0; i < size; i++) {
 		char *p = at(self, i);
 		if ((unsigned char)pred(*p))
@@ -67,4 +58,18 @@ bool upper(const string* self) {
 
 bool alpha(const string* self) {
 	return all(self, is_alpha);
+}
+
+
+char* c_str(const string* self) {
+	if (empty(self))
+		return NULL;
+	size_t len = self->size;
+	char* str = calloc(len + 1, sizeof(char));
+	if (!str)
+		return NULL;
+
+	memcpy(str, self->data, len);
+	str[len] = 0;
+	return str;
 }
