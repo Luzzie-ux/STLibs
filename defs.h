@@ -22,8 +22,8 @@
 #define constructor(x, ...)	x CAT(x, ctor)(__VA_ARGS__)
 #define destructor(x)		void CAT(x, dtor)(x* self)
 
-#define copy(x)				x* CAT(x, copy)(x* src, const x* dst)
-#define move(x)				x* CAT(x, move)(x* src, x* dst)
+#define copy(x)				x* CAT(x, copy)(x* dst, const x* src)
+#define move(x)				x* CAT(x, move)(x* dst, x* src)
 
 #define default_new(x)		x* CAT(x, deft_new)(void)
 #define new(x, ...)			x* CAT(x, new)(__VA_ARGS__)

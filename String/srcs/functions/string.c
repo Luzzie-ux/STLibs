@@ -4,6 +4,7 @@
 string		string_deft(void) {
 	return (string){0};
 }
+
 // String default Construction
 string		string_ctor(const char *s) {
 	const char *data = (!s || s[0] == '\0') ? " " : s;
@@ -17,6 +18,7 @@ string		string_ctor(const char *s) {
 	}
 	return str;
 }
+
 // String default Assignment
 string*		string_copy(string *dst, const string *src) {
 	if (null(src) || dst == src)
@@ -27,6 +29,7 @@ string*		string_copy(string *dst, const string *src) {
 	dst->size = src->size;
 	return dst;
 }
+
 // String default Destruction
 void		string_dtor(string *self) {
 	if (null(self))
@@ -40,17 +43,21 @@ void		string_dtor(string *self) {
 string*		string_deft_new(void) {
 	return (string*)calloc(1, sizeof(string));
 }
+
 // String default Memory Allocation
 string*		string_new(const char *s) {
+	string str1 = string_ctor(s);
+	if (!str1.data)
+		return NULL;
 	string* str = string_deft_new();
 	if (!str)
 		return NULL;
-	*str = string_ctor(s);
-	return str;
+	return string_move(str, &str1);
 }
+
 // String default Memory Acquisition
 string*		string_move(string *dst, string *src) {
-	if (empty(src) || (dst == src))
+	if (null(src) || (dst == src))
 		return dst;
 	if (dst->data)
 		string_dtor(dst);
@@ -59,7 +66,8 @@ string*		string_move(string *dst, string *src) {
 	string_dtor(src);
 	return dst;
 }
-// String default Memory Deletion
+
+// String default Memory Deallocation
 void		string_del(string **self) {
 	if (!self || !*self)
 		return ;

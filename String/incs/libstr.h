@@ -1,51 +1,65 @@
 #ifndef LIBSTR_H
 #define LIBSTR_H
 
-#include "../../defs.h"
+#include <stddef.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <limits.h>
+#include <unistd.h>
 
-Alias(string);
+typedef struct string string;
 
 // Stack-based Lifetime:
-default(string);
+string string_deft(void);
 // String default Construction
-constructor(string, const char* data);
+string string_ctor(const char* data);
 // String default Assignment
-copy(string);
+string* string_copy(string* dst, const string* src);
 // String default Destruction
-destructor(string);
+void string_dtor(string* self);
 
 // Heap-based Lifetime:
-default_new(string);
+string* string_deft_new(void);
 // String default Memory Allocation
-new(string, const char* str);
+string* string_new(const char* str);
 // String default Memory Acquisition
-move(string);
+string* string_move(string* dst, string *src);
 // String default Memory Deletion
-del(string);
+void string_del(string** self);
 
 // String getters
+#define String_Getters
+// String LENGTH(), returns the size of the string, if null returns 1
 size_t length(const string* self);
+// String DATA(), return a const char* to the address of the string, if null
+// returns NULL
 const char* data(const string* self);
 
-// Is functions:
-bool empty(const string* self);
-bool space(const string* self);
-bool alpha(const string* self);
-bool digit(const string* self);
-bool upper(const string* self);
-bool lower(const string* self);
-
 // Logical Operators:
+#define String_Logical
+// String NULL()
 bool null(const string* self);
+// String BOTH()
 bool both(const string* self, const string *other);
+// String EITHER()
 bool either(const string* self, const string *other);
 
 // Relational Operators:
+#define String_Relational
+// String EQUAL()
 bool eq(const string* lhs, const string *rhs);
+// String NOT_EQUAL()
 bool ne(const string* lhs, const string *rhs);
+// String GREATER_THAN()
 bool gt(const string* lhs, const string *rhs);
+// String GREATER_OR_EQUAL()
 bool ge(const string* lhs, const string *rhs);
+// String LESS_THAN()
 bool lt(const string* lhs, const string *rhs);
+// String LESS_OR_EQUAL()
 bool le(const string* lhs, const string *rhs);
 
 
@@ -66,11 +80,34 @@ string* remove(string* dst, const string* src);
 int input(string* self);
 int output(const string* self);
 
-// Test X condition:
+// Member Functions
+#define Member_Functions
+// String IsCondition functions, if a nullptr is passed
+// it returns false, as it cant check if the string iscond:
+#define IsCondition
+
+// checks if the string is composed of a single SPACE ascii character
+bool empty(const string* self);
+// checks if all the chars in the string are whitespace ascii characters
+bool space(const string* self);
+// checks if all chars are alphabetic ascii characters
+bool alpha(const string* self);
+// checks if all chars are numeric ascii characters
+bool digit(const string* self);
+// checks if all chars are upper case alphabetic ascii characters
+bool upper(const string* self);
+// checks if all chars are lowercase alphabetic ascii characters
+bool lower(const string* self);
+
+// String ALL() returns a boolean if all chars of the string follow the
+// predicate given, return false if a nullptr is passed for either self or pred
 bool all(const string* self, bool(*pred)(int c));
+// String ANY() returns a boolean if at least one char of the string follows the
+// predicate given, returns false if a nullptr is passed
 bool any(const string* self, bool(*pred)(int c));
 
-// Member Functions:
+// String C_STRING() returns a null terminated allocated char*
+// of what the string holds
 char* c_str(const string* self);
 /*
 fn(string*, clear);
