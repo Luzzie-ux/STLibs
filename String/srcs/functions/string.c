@@ -26,6 +26,8 @@ string*		string_copy(string *dst, const string *src) {
 	dst->data = calloc(src->size, sizeof(char));
 	if (!dst->data)
 		return NULL;
+	for (size_t i = 0; i < src->size; i++)
+		dst->data[i] = src->data[i];
 	dst->size = src->size;
 	return dst;
 }
